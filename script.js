@@ -3,7 +3,7 @@
    - 헤더 상태 / 모바일 메뉴 / 등장 애니메이션
    - 평면도 탭 + 확대 보기
    - 모델하우스 방문예약 폼 검증 · 전송(FormSubmit) · 결과 모달
-   - PC 플로팅 / 모바일 하단 바 가림 처리
+   - 모바일 하단 바 가림 처리
    ========================================================================= */
 (function () {
   "use strict";
@@ -17,44 +17,12 @@
 
   /* ---------- 1. 헤더 스크롤 상태 ---------- */
   var hdr = $("#hdr");
-  var autoCollapsed = false;
-  var manualOpen = false;
-
-  function collapseCard() {
-    var fCard = $("#floatCard"), fTab = $("#floatTab");
-    if (!fCard || !fTab) return;
-    fCard.hidden = true;
-    fTab.hidden = false;
-    var fcClose = $("#fcClose");
-    if (fcClose) fcClose.setAttribute("aria-expanded", "false");
-  }
-  function expandCard() {
-    var fCard = $("#floatCard"), fTab = $("#floatTab");
-    if (!fCard || !fTab) return;
-    manualOpen = true;
-    fCard.hidden = false;
-    fTab.hidden = true;
-    var fcClose = $("#fcClose");
-    if (fcClose) {
-      fcClose.setAttribute("aria-expanded", "true");
-      fcClose.focus({ preventScroll: true });
-    }
-  }
 
   function onScroll() {
-    if (hdr) hdr.classList.toggle("solid", window.scrollY > 40);
-    if (!autoCollapsed && !manualOpen && window.scrollY > 260) {
-      autoCollapsed = true;
-      collapseCard();
-    }
+    if (hdr) hdr.classList.toggle("solid", window.scrollY > 20);
   }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
-
-  var fcCloseBtn = $("#fcClose");
-  var fcTab = $("#floatTab");
-  if (fcCloseBtn) fcCloseBtn.addEventListener("click", function () { manualOpen = false; collapseCard(); });
-  if (fcTab) fcTab.addEventListener("click", expandCard);
 
   /* ---------- 2. 모바일 메뉴 ---------- */
   var mnavBtn = $("#mnavBtn");
@@ -236,10 +204,8 @@
   }
 
   if (reg && "IntersectionObserver" in window) {
-    var fCard = $("#floatCard");
     var regIO = new IntersectionObserver(function (entries) {
       var on = entries[0].isIntersecting && entries[0].intersectionRatio > 0.06;
-      if (fCard) fCard.classList.toggle("quiet", on);
       document.body.classList.toggle("at-form", on);
       if (mbar) setBarHidden(on);
     }, { threshold: [0, 0.06, 0.3], rootMargin: "0px 0px -8% 0px" });
