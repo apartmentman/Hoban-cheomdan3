@@ -212,7 +212,7 @@
   }
 
   /* ---------------- 알림 전송 ---------------- */
-  var SEND_TIMEOUT = 15000;
+  var SEND_TIMEOUT = 30000;
 
   function postNotification(payload) {
     return fetch(NOTIFICATION_ENDPOINT, {
