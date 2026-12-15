@@ -616,6 +616,7 @@ input[aria-invalid="true"]{border-color:#e29ba2;background:#fdf7f4}
   background:var(--navy);color:#fff;
   font-size:14.5px;font-weight:800;
 }
+.btn-call[hidden],.modal-info[hidden]{display:none!important}
 body.modal-open{overflow:hidden}
 
 /* ---------- 13. 반응형 ---------- */
