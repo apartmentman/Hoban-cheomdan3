@@ -274,6 +274,10 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
   font-size:clamp(12px,1.3vw,13.5px);font-weight:700;color:var(--ink);
   letter-spacing:-.02em;
 }
+.shot-cap small{
+  display:block;margin-top:3px;
+  font-size:.92em;font-weight:600;color:var(--muted);letter-spacing:-.03em;
+}
 .shot + .shot{margin-top:clamp(14px,2.2vw,22px)}
 
 /* 조경특화 */
