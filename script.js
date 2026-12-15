@@ -7,7 +7,7 @@
      신청 버튼을 누르면 별도 절차 없이 담당 메일로 예약 내용이 자동 전송되고,
      방문자에게는 완료 안내 창이 표시됩니다.
      ===================================================================== */
-  var NOTIFICATION_ENDPOINT = 'https://formsubmit.co/ajax/realnest@naver.com';
+  var NOTIFICATION_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyAYxWrnKOfKm80mg0H-g2mHyw7LARbAmCsqJEgHjDoFHV6Yhil_04QSLHeY1WFv7UA6g/exec';
   var SALES_PHONE = '1800-6589';
   var AGENCY_SUBJECT = '[첨단3지구 호반써밋] 관심고객 등록·방문예약 신청';
 
@@ -217,7 +217,7 @@
   function postNotification(payload) {
     return fetch(NOTIFICATION_ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     }).then(function (res) {
       return res.text().then(function (raw) {
