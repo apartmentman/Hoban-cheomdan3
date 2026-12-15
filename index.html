@@ -100,8 +100,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612151430">
-<link rel="preload" as="image" href="assets/img/hero-a8bl-summit.jpg" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=202612151455">
+<link rel="preload" as="image" href="assets/img/hero-band.jpg" fetchpriority="high">
 </head>
 <body>
 
@@ -133,9 +133,10 @@
       <a class="hero-cta" href="#contact-section">실시간 상담예약 신청</a>
     </div>
 
-    <figure class="hero-band">
-      <img src="assets/img/hero-a8bl-summit.jpg" width="2136" height="1330" alt="호반써밋 첨단3지구 A8BL 조감도" fetchpriority="high">
-    </figure>
+    <picture class="hero-band">
+      <source media="(max-width:780px)" srcset="assets/img/hero-a8bl-summit.jpg">
+      <img src="assets/img/hero-band.jpg" width="2136" height="980" alt="호반써밋 첨단3지구 A8BL 조감도" fetchpriority="high">
+    </picture>
   </section>
 
   <ul class="facts" aria-label="단지 핵심 요약">
@@ -459,6 +460,6 @@
   </div>
 </div>
 
-<script src="script.js?v=202612151430"></script>
+<script src="script.js?v=202612151455"></script>
 </body>
 </html>

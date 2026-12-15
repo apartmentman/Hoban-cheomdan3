@@ -177,7 +177,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 }
 .hero-cta:hover{background:#a33325;transform:translateY(-1px);box-shadow:0 20px 34px -18px rgba(43,31,28,.9)}
 .hero-band{display:block;width:100%}
-.hero-band img{width:100%;height:auto;display:block}
+.hero-band img{width:100%;height:auto;max-height:76vh;object-fit:cover;object-position:center top;display:block}
 
 /* ---------- 4. 핵심 요약 ---------- */
 .facts{
