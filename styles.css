@@ -663,3 +663,19 @@ body.modal-open{overflow:hidden}
   .hero-cta{width:100%;max-width:340px}
   .promo-call{width:100%;max-width:320px;justify-content:center}
 }
+
+/* ---------- 14. 자연노출 서브페이지용 상단 GNB (2026-12-26) ---------- */
+.hd-in .seo-nav{margin-left:auto;display:flex;align-items:center;gap:2px;min-width:0}
+.seo-nav a{display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;white-space:nowrap;transition:background .18s ease,color .18s ease}
+.seo-nav a:hover{background:#f8eee7;color:var(--accent)}
+.seo-nav a[aria-current="page"]{background:#fbeee8;color:var(--accent)}
+.hd-in .seo-nav + .hd-call{margin-left:6px}
+@media (max-width:640px){
+  :root{--hd-h:88px}
+  .hd-in{flex-wrap:wrap;align-content:flex-start;row-gap:0}
+  .hd-logo{height:52px}
+  .hd-call{height:36px;align-self:center}
+  .hd-in .seo-nav{order:5;flex:0 0 100%;height:36px;margin-left:0;justify-content:space-between;gap:0;border-top:1px solid var(--line-2)}
+  .hd-in .seo-nav + .hd-call{margin-left:auto}
+  .seo-nav a{height:36px;padding:0 6px;border-radius:0;font-size:12.5px}
+}
